@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ebolt.gd" id="1_hohor"]
+[ext_resource type="Texture2D" path="res://sprites/orb.png" id="2_psib1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_de7kc"]
+radius = 6.0
+
+[node name="EBolt" type="Area2D" unique_id=2053400719]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_hohor")
+
+[node name="@CollisionShape2D@15" type="CollisionShape2D" parent="." unique_id=1107476073]
+shape = SubResource("CircleShape2D_de7kc")
+
+[node name="@Sprite2D@16" type="Sprite2D" parent="." unique_id=1794064474]
+texture = ExtResource("2_psib1")
