@@ -1,0 +1,338 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://boss_room.gd" id="1_room"]
+[ext_resource type="Texture2D" path="res://sprites/bg_boss.png" id="2_ry61v"]
+[ext_resource type="TileSet" path="res://sprites/tiles.tres" id="2_tiles"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://king.tscn" id="5_king"]
+[ext_resource type="Texture2D" path="res://sprites/puff.png" id="5_kles1"]
+[ext_resource type="Script" path="res://king.gd" id="6_kles1"]
+[ext_resource type="Texture2D" path="res://sprites/castle_props.png" id="6_props"]
+[ext_resource type="FontFile" path="res://fonts/PixelOperator8-Bold.ttf" id="7_bold"]
+[ext_resource type="Script" path="res://player.gd" id="8_etj48"]
+[ext_resource type="Texture2D" path="res://sprites/landmark_throne_boss.png" id="92_bthrone"]
+[ext_resource type="Texture2D" path="res://sprites/brazier.png" id="92_braz"]
+[ext_resource type="Texture2D" path="res://sprites/sil_towers.png" id="92_towers"]
+
+[sub_resource type="AtlasTexture" id="Torch_0"]
+atlas = ExtResource("6_props")
+region = Rect2(128, 86, 16, 28)
+
+[sub_resource type="AtlasTexture" id="Torch_1"]
+atlas = ExtResource("6_props")
+region = Rect2(512, 86, 16, 28)
+
+[sub_resource type="AtlasTexture" id="Torch_2"]
+atlas = ExtResource("6_props")
+region = Rect2(896, 86, 16, 28)
+
+[sub_resource type="AtlasTexture" id="Torch_3"]
+atlas = ExtResource("6_props")
+region = Rect2(1280, 86, 16, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_torch"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Torch_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Torch_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Torch_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Torch_3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="Bar_bg"]
+bg_color = Color(0.08, 0.06, 0.1, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1, 0.05, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="Bar_fill"]
+bg_color = Color(0.85, 0.15, 0.2, 1)
+
+[node name="Boss" type="Node2D" unique_id=1555705895]
+texture_filter = 1
+script = ExtResource("1_room")
+level_number = 7
+next_scene = "res://ending.tscn"
+level_name = "The Throne"
+
+[node name="Darkness" type="CanvasModulate" parent="." unique_id=282760228]
+color = Color(0.34, 0.22, 0.24, 1)
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1448230693]
+layer = -10
+
+[node name="Sky" type="TextureRect" parent="Background" unique_id=2037142441]
+modulate = Color(0.85, 0.6, 0.72, 1)
+texture_filter = 1
+offset_right = 1000.0
+offset_bottom = 300.0
+scale = Vector2(4, 4)
+mouse_filter = 2
+texture = ExtResource("2_ry61v")
+stretch_mode = 1
+
+[node name="Level" type="TileMapLayer" parent="." unique_id=1588997175]
+modulate = Color(0.8, 0.66, 0.7, 1)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAP7/AAALAAUAAAABAP7/AAANAAUAAAAAAP//AAALAAYAAAABAP//AAANAAYAAAAAAAAAAAALAAYAAAABAAAAAAANAAYAAAAAAAEAAAALAAYAAAABAAEAAAANAAYAAAAAAAIAAAALAAYAAAABAAIAAAANAAYAAAAAAAMAAAALAAYAAAABAAMAAAANAAYAAAAAAAQAAAALAAYAAAABAAQAAAANAAYAAAAAAAUAAAALAAYAAAABAAUAAAANAAYAAAAAAAYAAAALAAYAAAABAAYAAAANAAYAAAAAAAcAAAALAAYAAAABAAcAAAANAAYAAAAAAAgAAAALAAYAAAABAAgAAAANAAYAAAAAAAkAAAALAAYAAAABAAkAAAANAAYAAAAAAAoAAAALAAYAAAABAAoAAAANAAYAAAAAAAsAAAALAAYAAAABAAsAAAANAAYAAAAAAAwAAAALAAYAAAABAAwAAAANAAYAAAAAAA0AAAALAAYAAAABAA0AAAANAAYAAAAAAA4AAAALAAYAAAABAA4AAAANAAYAAAAAAA8AAAALAAYAAAABAA8AAAANAAYAAAAAABAAAAALAAYAAAABABAAAAANAAYAAAAAABEAAAALAAYAAAABABEAAAAMAAYAAAAAABIAAAALAAYAAAABABIAAAAMAAYAAAAAABMAAAALAAcAAAABABMAAAAMAAcAAAAiAP7/AAALAAUAAAAjAP7/AAANAAUAAAAiAP//AAALAAYAAAAjAP//AAANAAYAAAAiAAAAAAALAAYAAAAjAAAAAAANAAYAAAAiAAEAAAALAAYAAAAjAAEAAAANAAYAAAAiAAIAAAALAAYAAAAjAAIAAAANAAYAAAAiAAMAAAALAAYAAAAjAAMAAAANAAYAAAAiAAQAAAALAAYAAAAjAAQAAAANAAYAAAAiAAUAAAALAAYAAAAjAAUAAAANAAYAAAAiAAYAAAALAAYAAAAjAAYAAAANAAYAAAAiAAcAAAALAAYAAAAjAAcAAAANAAYAAAAiAAgAAAALAAYAAAAjAAgAAAANAAYAAAAiAAkAAAALAAYAAAAjAAkAAAANAAYAAAAiAAoAAAALAAYAAAAjAAoAAAANAAYAAAAiAAsAAAALAAYAAAAjAAsAAAANAAYAAAAiAAwAAAALAAYAAAAjAAwAAAANAAYAAAAiAA0AAAALAAYAAAAjAA0AAAANAAYAAAAiAA4AAAALAAYAAAAjAA4AAAANAAYAAAAiAA8AAAALAAYAAAAjAA8AAAANAAYAAAAiABAAAAALAAYAAAAjABAAAAANAAYAAAAiABEAAAAMAAYAAAAjABEAAAANAAYAAAAiABIAAAAMAAYAAAAjABIAAAANAAYAAAAiABMAAAAMAAcAAAAjABMAAAANAAcAAAACABEAAAACAAEAAAADABEAAAACAAEAAAAEABEAAAACAAEAAAAFABEAAAACAAEAAAAGABEAAAACAAEAAAAHABEAAAACAAEAAAAIABEAAAACAAEAAAAJABEAAAACAAEAAAAKABEAAAACAAEAAAALABEAAAACAAEAAAAMABEAAAACAAEAAAANABEAAAACAAEAAAAOABEAAAACAAEAAAAPABEAAAACAAEAAAAQABEAAAACAAEAAAARABEAAAACAAEAAAASABEAAAACAAEAAAATABEAAAACAAEAAAAUABEAAAACAAEAAAAVABEAAAACAAEAAAAWABEAAAACAAEAAAAXABEAAAACAAEAAAAYABEAAAACAAEAAAAZABEAAAACAAEAAAAaABEAAAACAAEAAAAbABEAAAACAAEAAAAcABEAAAACAAEAAAAdABEAAAACAAEAAAAeABEAAAACAAEAAAAfABEAAAACAAEAAAAgABEAAAACAAEAAAAhABEAAAACAAEAAAACABIAAAACAAIAAAADABIAAAACAAIAAAAEABIAAAACAAIAAAAFABIAAAACAAIAAAAGABIAAAACAAIAAAAHABIAAAACAAIAAAAIABIAAAACAAIAAAAJABIAAAACAAIAAAAKABIAAAACAAIAAAALABIAAAACAAIAAAAMABIAAAACAAIAAAANABIAAAACAAIAAAAOABIAAAACAAIAAAAPABIAAAACAAIAAAAQABIAAAACAAIAAAARABIAAAACAAIAAAASABIAAAACAAIAAAATABIAAAACAAIAAAAUABIAAAACAAIAAAAVABIAAAACAAIAAAAWABIAAAACAAIAAAAXABIAAAACAAIAAAAYABIAAAACAAIAAAAZABIAAAACAAIAAAAaABIAAAACAAIAAAAbABIAAAACAAIAAAAcABIAAAACAAIAAAAdABIAAAACAAIAAAAeABIAAAACAAIAAAAfABIAAAACAAIAAAAgABIAAAACAAIAAAAhABIAAAACAAIAAAACABMAAAACAAMAAAADABMAAAACAAMAAAAEABMAAAACAAMAAAAFABMAAAACAAMAAAAGABMAAAACAAMAAAAHABMAAAACAAMAAAAIABMAAAACAAMAAAAJABMAAAACAAMAAAAKABMAAAACAAMAAAALABMAAAACAAMAAAAMABMAAAACAAMAAAANABMAAAACAAMAAAAOABMAAAACAAMAAAAPABMAAAACAAMAAAAQABMAAAACAAMAAAARABMAAAACAAMAAAASABMAAAACAAMAAAATABMAAAACAAMAAAAUABMAAAACAAMAAAAVABMAAAACAAMAAAAWABMAAAACAAMAAAAXABMAAAACAAMAAAAYABMAAAACAAMAAAAZABMAAAACAAMAAAAaABMAAAACAAMAAAAbABMAAAACAAMAAAAcABMAAAACAAMAAAAdABMAAAACAAMAAAAeABMAAAACAAMAAAAfABMAAAACAAMAAAAgABMAAAACAAMAAAAhABMAAAACAAMAAAAGAAwAAAAFAAEAAAAHAAwAAAAGAAEAAAAIAAwAAAAGAAEAAAAJAAwAAAAHAAEAAAAYAAwAAAAFAAEAAAAZAAwAAAAGAAEAAAAaAAwAAAAGAAEAAAAbAAwAAAAHAAEAAAAOAAgAAAAFAAEAAAAPAAgAAAAGAAEAAAAQAAgAAAAGAAEAAAARAAgAAAAGAAEAAAASAAgAAAAGAAEAAAATAAgAAAAHAAEAAAACAP7/AAALAAYAAAADAP7/AAANAAYAAAAEAP7/AAALAAYAAAAFAP7/AAANAAYAAAAGAP7/AAALAAYAAAAHAP7/AAANAAYAAAAIAP7/AAALAAYAAAAJAP7/AAANAAYAAAAKAP7/AAALAAYAAAALAP7/AAANAAYAAAAMAP7/AAALAAYAAAANAP7/AAANAAYAAAAOAP7/AAALAAYAAAAPAP7/AAANAAYAAAAQAP7/AAALAAYAAAARAP7/AAANAAYAAAASAP7/AAALAAYAAAATAP7/AAANAAYAAAAUAP7/AAALAAYAAAAVAP7/AAANAAYAAAAWAP7/AAALAAYAAAAXAP7/AAANAAYAAAAYAP7/AAALAAYAAAAZAP7/AAANAAYAAAAaAP7/AAALAAYAAAAbAP7/AAANAAYAAAAcAP7/AAALAAYAAAAdAP7/AAANAAYAAAAeAP7/AAALAAYAAAAfAP7/AAANAAYAAAAgAP7/AAALAAYAAAAhAP7/AAANAAYAAAA=")
+tile_set = ExtResource("2_tiles")
+
+[node name="Props" type="Node2D" parent="." unique_id=1506490847]
+modulate = Color(0.85, 0.72, 0.76, 1)
+
+[node name="EntranceDoor" type="Sprite2D" parent="Props" unique_id=1241379149]
+position = Vector2(144, 496)
+scale = Vector2(2, 2)
+texture = ExtResource("6_props")
+region_enabled = true
+region_rect = Rect2(176, 128, 48, 48)
+
+[node name="Banner1" type="Sprite2D" parent="Props" unique_id=769095011]
+position = Vector2(400, 150)
+scale = Vector2(2, 2)
+texture = ExtResource("6_props")
+region_enabled = true
+region_rect = Rect2(80, 128, 32, 47)
+
+[node name="Banner2" type="Sprite2D" parent="Props" unique_id=703415453]
+position = Vector2(576, 110)
+scale = Vector2(2, 2)
+texture = ExtResource("6_props")
+region_enabled = true
+region_rect = Rect2(80, 128, 32, 47)
+
+[node name="Banner3" type="Sprite2D" parent="Props" unique_id=942795315]
+position = Vector2(752, 150)
+scale = Vector2(2, 2)
+texture = ExtResource("6_props")
+region_enabled = true
+region_rect = Rect2(80, 128, 32, 47)
+
+[node name="Knight1" type="Sprite2D" parent="Props" unique_id=1720220385]
+position = Vector2(1000, 496)
+scale = Vector2(2, 2)
+texture = ExtResource("6_props")
+region_enabled = true
+region_rect = Rect2(132, 128, 25, 48)
+
+[node name="Painting1" type="Sprite2D" parent="Props" unique_id=1407159313]
+position = Vector2(256, 220)
+scale = Vector2(2, 2)
+texture = ExtResource("6_props")
+region_enabled = true
+region_rect = Rect2(160, 192, 32, 32)
+
+[node name="Painting2" type="Sprite2D" parent="Props" unique_id=1109889255]
+position = Vector2(896, 220)
+scale = Vector2(2, 2)
+texture = ExtResource("6_props")
+region_enabled = true
+region_rect = Rect2(208, 192, 32, 32)
+
+[node name="Torch1" type="AnimatedSprite2D" parent="Props" unique_id=1390826700]
+position = Vector2(112, 300)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_torch")
+autoplay = "default"
+
+[node name="Light" type="PointLight2D" parent="Props/Torch1" unique_id=2081636903]
+color = Color(1, 0.72, 0.42, 1)
+energy = 0.85
+texture = ExtResource("5_kles1")
+texture_scale = 2.6
+
+[node name="Torch2" type="AnimatedSprite2D" parent="Props" unique_id=1442467802]
+position = Vector2(1040, 300)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_torch")
+autoplay = "default"
+
+[node name="Light" type="PointLight2D" parent="Props/Torch2" unique_id=1707096279]
+color = Color(1, 0.72, 0.42, 1)
+energy = 0.85
+texture = ExtResource("5_kles1")
+texture_scale = 2.6
+
+[node name="Torch3" type="AnimatedSprite2D" parent="Props" unique_id=1938336937]
+position = Vector2(480, 330)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_torch")
+autoplay = "default"
+
+[node name="Light" type="PointLight2D" parent="Props/Torch3" unique_id=871150129]
+color = Color(1, 0.72, 0.42, 1)
+energy = 0.85
+texture = ExtResource("5_kles1")
+texture_scale = 2.6
+
+[node name="Torch4" type="AnimatedSprite2D" parent="Props" unique_id=838355814]
+position = Vector2(672, 330)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_torch")
+autoplay = "default"
+
+[node name="Light" type="PointLight2D" parent="Props/Torch4" unique_id=1184353696]
+color = Color(1, 0.72, 0.42, 1)
+energy = 0.85
+texture = ExtResource("5_kles1")
+texture_scale = 2.6
+
+[node name="Torch5" type="AnimatedSprite2D" parent="Props" unique_id=930885848]
+position = Vector2(250, 300)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_torch")
+autoplay = "default"
+
+[node name="Light" type="PointLight2D" parent="Props/Torch5" unique_id=410106811]
+color = Color(1, 0.72, 0.42, 1)
+energy = 0.85
+texture = ExtResource("5_kles1")
+texture_scale = 2.6
+
+[node name="Torch6" type="AnimatedSprite2D" parent="Props" unique_id=1763372244]
+position = Vector2(900, 300)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_torch")
+autoplay = "default"
+
+[node name="Light" type="PointLight2D" parent="Props/Torch6" unique_id=2078014021]
+color = Color(1, 0.72, 0.42, 1)
+energy = 0.85
+texture = ExtResource("5_kles1")
+texture_scale = 2.6
+
+[node name="Enemies" type="Node2D" parent="." unique_id=629360788]
+
+[node name="King" type="CharacterBody2D" parent="." unique_id=550420470 instance=ExtResource("5_king")]
+position = Vector2(896, 490)
+collision_layer = 4
+script = ExtResource("6_kles1")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=259224481 instance=ExtResource("4_player")]
+position = Vector2(144, 521)
+collision_layer = 2
+collision_mask = 17
+script = ExtResource("8_etj48")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=840599873]
+
+[node name="Message" type="Label" parent="UI" unique_id=1582909005]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "THE KING
+Shoot him to break the curse!"
+horizontal_alignment = 1
+
+[node name="BossBar" type="VBoxContainer" parent="UI" unique_id=1435103052]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 120.0
+offset_right = 260.0
+offset_bottom = 180.0
+grow_horizontal = 2
+
+[node name="Name" type="Label" parent="UI/BossBar" unique_id=431294434]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.29, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_bold")
+theme_override_font_sizes/font_size = 24
+text = "THE KING"
+horizontal_alignment = 1
+
+[node name="Health" type="ProgressBar" parent="UI/BossBar" unique_id=936350826]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("Bar_bg")
+theme_override_styles/fill = SubResource("Bar_fill")
+max_value = 30.0
+value = 30.0
+show_percentage = false
+
+[node name="Controls" type="Label" parent="UI" unique_id=683633991]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -40.0
+offset_right = 1100.0
+offset_bottom = -12.0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "Move: A/D or Left/Right     Big bounce: S, Down or Up just before landing     Shoot: hold left click     Restart: R"
+
+[node name="Fade" type="ColorRect" parent="UI" unique_id=2050656594]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LandmarkThrone" type="Sprite2D" parent="Props"]
+position = Vector2(896, 412)
+texture = ExtResource("92_bthrone")
+
+[node name="Brazier1" type="Sprite2D" parent="Props"]
+position = Vector2(150, 506)
+texture = ExtResource("92_braz")
+
+[node name="Light" type="PointLight2D" parent="Props/Brazier1"]
+position = Vector2(0, -18)
+texture = ExtResource("5_kles1")
+texture_scale = 3.4
+energy = 1.15
+color = Color(1, 0.62, 0.3, 1)
+
+[node name="Brazier2" type="Sprite2D" parent="Props"]
+position = Vector2(1000, 506)
+texture = ExtResource("92_braz")
+
+[node name="Light" type="PointLight2D" parent="Props/Brazier2"]
+position = Vector2(0, -18)
+texture = ExtResource("5_kles1")
+texture_scale = 3.4
+energy = 1.15
+color = Color(1, 0.62, 0.3, 1)
+
+[node name="Midground" type="Node2D" parent="."]
+z_index = -5
+
+[node name="Sil1" type="Sprite2D" parent="Midground"]
+modulate = Color(0.55, 0.35, 0.35, 0.75)
+position = Vector2(330, 384)
+scale = Vector2(1.0, 1.0)
+texture = ExtResource("92_towers")
+
+[node name="Sil2" type="Sprite2D" parent="Midground"]
+modulate = Color(0.55, 0.35, 0.35, 0.75)
+position = Vector2(1030, 408)
+scale = Vector2(0.85, 0.85)
+flip_h = true
+texture = ExtResource("92_towers")

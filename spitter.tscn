@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://spitter.gd" id="1_704re"]
+[ext_resource type="Texture2D" path="res://sprites/spitter.png" id="2_dj10j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlogf"]
+size = Vector2(30, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fsj0i"]
+size = Vector2(34, 32)
+
+[node name="Spitter" type="StaticBody2D" unique_id=2091767182]
+script = ExtResource("1_704re")
+
+[node name="@CollisionShape2D@17" type="CollisionShape2D" parent="." unique_id=1668992291]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_jlogf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1576354349]
+position = Vector2(0, -24)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_dj10j")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=376500069]
+collision_layer = 0
+collision_mask = 2
+
+[node name="@CollisionShape2D@18" type="CollisionShape2D" parent="Hurtbox" unique_id=1144373794]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_fsj0i")
