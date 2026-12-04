@@ -2,8 +2,6 @@
 
 Hi, I'm Rafay. This is a 2D platformer I made in Godot, where you play as a ball that just never stops bouncing.
 
-I started this game at the Hack Club Haven game jam in Bangalore. The first version was small — I built it myself from a tutorial and kept changing things as I went. After the jam I wasn't happy with how it ended, so I kept working on it, and it slowly turned into this: 6 levels, a boss fight against the King, and a lot of small things added one by one.
-
 ## The game
 
 You bounce through 6 levels: a castle at dawn, desert ruins, a snow kingdom, a glowing forest, a swamp crypt and a volcanic fortress. There are ember shards hidden in every level, 18 in total, plus checkpoints, portals, springs, cracked walls with secrets behind them, and enemies that really don't like you.
